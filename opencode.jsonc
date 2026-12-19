@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Use Gemini 4 Hydrogen for this project.
+  "model": "google/gemini-4-hydrogen",
+  "providers": {
+    "google": {
+      // Read the Gemini API key from the untracked file extracted from .env.
+      "settings": {
+        "apiKey": "{file:.opencode/google-api-key}"
+      }
+    }
+  }
+}

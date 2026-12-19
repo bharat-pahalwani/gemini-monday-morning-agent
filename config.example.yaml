@@ -1,0 +1,78 @@
+# Example configuration for Monday Briefing AI Agent SDK
+lookback_hours: 168
+max_signals_per_section: 4
+min_overall_score: 0.72
+novelty_similarity_threshold: 0.84
+cluster_similarity_threshold: 0.86
+
+memory_db_path: data/monday_briefing_memory.db
+memory_lookback_weeks: 8
+
+weights:
+  credibility: 0.30
+  technical_significance: 0.35
+  production_impact: 0.35
+
+llm:
+  model: gpt-4o-mini
+  base_url: https://api.openai.com/v1
+  api_key: ${OPENAI_API_KEY}
+  temperature: 0.1
+  timeout_seconds: 60.0
+
+embedder:
+  provider: openai
+  model: text-embedding-3-small
+  base_url: https://api.openai.com/v1
+  api_key: ${OPENAI_API_KEY}
+  dimensions: 256
+
+collectors:
+  # Engineering blogs, official release feeds, and news sources
+  rss:
+    - name: Cloudflare Engineering Blog
+      url: https://blog.cloudflare.com/rss/
+      tier: 2
+      domain: technology_infrastructure
+    - name: OpenAI News
+      url: https://openai.com/news/rss.xml
+      tier: 1
+      domain: artificial_intelligence
+    - name: Kubernetes Blog
+      url: https://kubernetes.io/feed.xml
+      tier: 1
+      domain: technology_infrastructure
+
+  # Specific people (engineers, researchers, security practitioners) to follow
+  people:
+    - name: Simon Willison
+      feed_url: https://simonwillison.net/atom/everything/
+      tier: 2
+      domain: artificial_intelligence
+    - name: Julia Evans
+      feed_url: https://jvns.ca/atom.xml
+      tier: 2
+      domain: software_engineering
+    - name: Brendan Gregg
+      feed_url: https://www.brendangregg.com/blog/rss.xml
+      tier: 2
+      domain: technology_infrastructure
+      github_repos: []
+
+  github:
+    repos:
+      - pydantic/pydantic
+      - kubernetes/kubernetes
+      - vllm-project/vllm
+    include_advisories: true
+    token: ${GITHUB_TOKEN}
+    domain: software_engineering
+  nvd:
+    enabled: true
+    min_cvss_score: 7.5
+    api_key: ${NVD_API_KEY}
+
+delivery:
+  markdown_path: briefings
+  json_path: briefings
+  slack_webhook_url: ${SLACK_WEBHOOK_URL}

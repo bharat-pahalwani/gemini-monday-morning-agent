@@ -1,0 +1,18 @@
+{
+  "name": "a2a_helper",
+  "description": "Turns a rough idea into a short, structured plan.",
+  "url": "http://localhost:8001/a2a/a2a_helper",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "plan",
+      "name": "Make a plan",
+      "description": "Turns a goal into a numbered plan of at most five steps.",
+      "tags": ["planning"]
+    }
+  ]
+}

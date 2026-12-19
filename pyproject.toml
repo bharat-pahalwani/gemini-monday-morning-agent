@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monday_briefing"
+version = "0.1.0"
+description = "An intelligent, evidence-backed Monday morning research assistant SDK for software engineers, technology leaders, and production system owners."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "httpx",
+    "feedparser",
+    "numpy",
+    "pyyaml",
+]
+
+[project.scripts]
+monday-briefing = "monday_briefing.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools.packages.find]
+include = ["monday_briefing*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
